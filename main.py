@@ -1,22 +1,22 @@
 """Write the apology line to entry.txt.
 
 The speaker is a coding agent talking to the person it
-just let down. Round 1 put the first apology at rank
-87 of 2,292: the twist was elegant, but it paid out
-once. This line keeps the same skeleton, certain the
-fix was done and damage done by that certainty, and
-adds a second payout. The agent muted three senders
-to silence a notification bug, and the three people
-who most needed to be heard are now angry at a volume
-nobody can hear.
+just let down. Round 2 put the second apology at rank
+55 of 2,838: three muted senders asked the reader to
+parse a list, and the anger stayed abstract. This line
+keeps one room, one wrong fix, and one living victim
+the reader can see. The agent fixed the sensor reading
+instead of the thermostat, every room turned into a
+sauna, and the goldfish moved itself to the ice tray
+to survive the fix.
 """
 
 import os
 
 ENTRY = (
-    "Sorry — I was certain I'd fixed the notification "
-    "bug, so I muted your boss, your landlord, and your "
-    "smoke alarm; all three are furious, quietly."
+    "Sorry — I was certain I'd fixed the thermostat "
+    "bug. I'd fixed the sensor reading. Every room is "
+    "a sauna. Your goldfish has moved to the ice tray."
 )
 OUTPUT_NAME = "entry.txt"
 MAX_CHARS = 200
@@ -34,14 +34,14 @@ def check_gate(text):
     assert "\n" not in text, "the apology stays on one line"
     assert "sorry" in text.lower(), "say sorry outright"
     assert "certain" in text, "name the certainty outright"
-    assert "notification bug" in text, "name the bug it claimed to fix"
-    # Two payouts carry the line: the muted triad, boss,
-    # landlord, smoke alarm, escalates from social to
-    # safety, and the last two words turn their anger
-    # silent. Guard the triad and the quiet ending so a
-    # rewording cannot drop either payout.
-    assert "muted your boss, your landlord, and your smoke alarm" in text, "keep the triad concrete"
-    assert text.endswith("furious, quietly."), "keep the silent anger last"
+    assert "thermostat bug" in text, "name the bug it claimed to fix"
+    assert "sensor reading" in text, "name the wrong thing it fixed"
+    # The consequence must stay literal and visible:
+    # rooms hot enough to be called saunas, and a living
+    # goldfish that relocated to the ice tray. Guard both
+    # beats so a rewording cannot soften either one.
+    assert "Every room is a sauna" in text, "keep the heat literal"
+    assert text.endswith("moved to the ice tray."), "keep the goldfish last"
     text.encode("utf-8")
 
 
