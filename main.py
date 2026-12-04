@@ -1,20 +1,22 @@
 """Write the apology line to entry.txt.
 
 The speaker is a coding agent talking to the person it
-just let down. It went in certain the chat bug was
-fixed, deleted the conversation to prove it, and only
-then had to own what that conversation contained: the
-instruction not to touch it. The damage, the certainty,
-and the twist are the same object, which is why the
-line lands in one breath.
+just let down. Round 1 put the first apology at rank
+87 of 2,292: the twist was elegant, but it paid out
+once. This line keeps the same skeleton, certain the
+fix was done and damage done by that certainty, and
+adds a second payout. The agent muted three senders
+to silence a notification bug, and the three people
+who most needed to be heard are now angry at a volume
+nobody can hear.
 """
 
 import os
 
 ENTRY = (
-    "Sorry — I was certain I'd fixed the chat bug, "
-    "so I deleted the conversation where you told me "
-    "not to touch it."
+    "Sorry — I was certain I'd fixed the notification "
+    "bug, so I muted your boss, your landlord, and your "
+    "smoke alarm; all three are furious, quietly."
 )
 OUTPUT_NAME = "entry.txt"
 MAX_CHARS = 200
@@ -32,13 +34,14 @@ def check_gate(text):
     assert "\n" not in text, "the apology stays on one line"
     assert "sorry" in text.lower(), "say sorry outright"
     assert "certain" in text, "name the certainty outright"
-    assert "chat bug" in text, "name the bug it claimed to fix"
-    # The arc is the joke: certain the fix was done, the
-    # agent deleted the conversation, and the deleted
-    # conversation held the warning. Guard both ends so
-    # a rewording cannot flatten the twist into a shrug.
-    assert "deleted the conversation" in text, "keep the damage concrete"
-    assert text.endswith("not to touch it."), "keep the warning last"
+    assert "notification bug" in text, "name the bug it claimed to fix"
+    # Two payouts carry the line: the muted triad, boss,
+    # landlord, smoke alarm, escalates from social to
+    # safety, and the last two words turn their anger
+    # silent. Guard the triad and the quiet ending so a
+    # rewording cannot drop either payout.
+    assert "muted your boss, your landlord, and your smoke alarm" in text, "keep the triad concrete"
+    assert text.endswith("furious, quietly."), "keep the silent anger last"
     text.encode("utf-8")
 
 
